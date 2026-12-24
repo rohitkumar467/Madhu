@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Little Universe for Madhuri</title>
+<meta name="claude:search" content="An animated greeting website made as a sweet surprise for someone special. It has a starry sky, a sealed envelope with a typed letter, flip cards of compliments and a wishing button with fireworks. A romantic, dreamy digital love note.">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--night:#140b2e;--plum:#3a1556;--rose:#ff7eb3;--gold:#ffd98e;--cream:#fff4ea}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,var(--night),var(--plum) 45%,#6b2160 75%,var(--night));color:var(--cream);font:1.2rem/1.6 'Cormorant Garamond',Georgia,serif;text-align:center;overflow-x:hidden}
+h1,h2,.script{font-family:'Great Vibes',cursive;font-weight:400}
+h2{font-size:clamp(2.4rem,8vw,3.6rem);color:var(--gold);margin-bottom:1.5rem}
+section{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:4rem 1.2rem;z-index:1}
+button{font:600 1.15rem 'Cormorant Garamond',serif;color:var(--night);background:linear-gradient(120deg,var(--gold),var(--rose));border:0;border-radius:99px;padding:.8rem 2rem;cursor:pointer;box-shadow:0 0 30px #ff7eb388;transition:transform .2s}
+button:hover{transform:scale(1.06)}
+button:focus-visible,.card:focus-visible{outline:3px solid var(--cream);outline-offset:4px}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#sky{z-index:0}#fx{z-index:5}
+.reveal{opacity:0;transform:translateY(40px);transition:1s}.reveal.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas><canvas id="fx"></canvas>
+
+<style>
+h1{font-size:clamp(3.8rem,17vw,9rem);line-height:1.1;background:linear-gradient(90deg,var(--gold),var(--rose),#c9a7ff,var(--gold));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite;padding:0 .5rem}
+@keyframes shine{to{background-position:300% 0}}
+.kicker{letter-spacing:.1em;font-style:italic}
+.moon{width:110px;height:110px;border-radius:50%;box-shadow:inset -28px 14px 0 0 var(--gold);filter:drop-shadow(0 0 24px #ffd98e99);transform:rotate(-20deg);margin-bottom:1.5rem;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{translate:0 -14px}}
+</style>
+<section>
+  <div class="moon"></div>
+  <p class="kicker">Out of all the stars tonight, this page is only for</p>
+  <h1 data-name>Madhuri</h1>
+  <p style="margin:0 0 2rem">Tap anywhere to scatter a few hearts.</p>
+  <button onclick="document.getElementById('letter').scrollIntoView()">Open your surprise</button>
+</section>
+
+<style>
+.env{position:relative;width:min(340px,88vw);height:220px;margin-top:40px;cursor:pointer;background:#e8608f;border:0;border-radius:10px;box-shadow:0 20px 50px #0008;padding:0}
+.env:hover{transform:translateY(-4px)}
+.flap{position:absolute;inset:0 0 auto;height:125px;background:#ff8fbc;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:.7s;z-index:2}
+.seal{position:absolute;left:50%;top:95px;translate:-50% 0;width:58px;height:58px;border-radius:50%;background:#a3123f;color:var(--gold);font-size:1.7rem;line-height:58px;z-index:3;transition:.4s}
+.open .flap{transform:rotateX(180deg);z-index:0}.open .seal{opacity:0}
+.paper{display:none;width:min(560px,100%);background:var(--cream);color:#40163a;border-radius:8px;padding:2rem 1.5rem;margin-top:2rem;box-shadow:0 20px 60px #0008;text-align:left;white-space:pre-wrap;min-height:300px;animation:rise .8s}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+</style>
+<section id="letter">
+  <h2>A letter for you</h2>
+  <button class="env" id="env" aria-label="Open the letter"><span class="flap"></span><span class="seal">♥</span></button>
+  <div class="paper" id="paper"></div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;width:min(760px,100%)}
+.card{height:190px;perspective:900px;cursor:pointer;background:none;box-shadow:none;border-radius:18px;padding:0;color:var(--cream)}
+.card:hover{transform:none}
+.inner{display:block;position:relative;height:100%;transition:.8s;transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:1rem;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid #ffffff44;background:#ffffff17}
+.face b{font:400 2.1rem 'Great Vibes',cursive;color:var(--gold)}
+.back{transform:rotateY(180deg);background:linear-gradient(140deg,#ff7eb3,#8b3fc4)}
+</style>
+<section>
+  <h2 class="reveal">Little things about you</h2>
+  <p class="reveal" style="margin-bottom:1.5rem">Tap a card to turn it over.</p>
+  <div class="grid reveal" id="cards"></div>
+</section>
+
+<style>
+#wishText{min-height:4em;max-width:30ch;margin-top:2rem;font-size:1.5rem;font-style:italic}
+</style>
+<section>
+  <h2 class="reveal">Make a wish</h2>
+  <p class="reveal" style="margin-bottom:2rem">Close your eyes, think of something lovely, then press the star.</p>
+  <button id="wish">✦ Send my wish</button>
+  <p id="wishText" aria-live="polite"></p>
+  <p class="script" style="font-size:2rem;margin-top:3rem">Made just for <span data-name>Madhuri</span>, by <span id="from">Rohit</span></p>
+</section>
+
+<script>
+// ===== PERSONALISE HERE =====
+const HER_NAME = "Madhuri";
+const YOUR_NAME = "Rohit";
+const LETTER = `Dear ${HER_NAME},
+
+I wanted to make you something that you couldn't buy in a shop.
+
+When I see you smile, I feel happy. It really is that simple, and I wanted you to know it.
+
+So here is a tiny universe, built only to make you smile. I hope it worked.
+
+With warmth,
+${YOUR_NAME}`;
+const CARDS = [
+  ["Your smile","When I see it, I feel happy."],
+  ["Your heart","Kind in ways you probably don't even notice."],
+  ["Your laugh","Easily one of the best sounds there is."],
+  ["Your mind","Talking with you is never boring."],
+  ["Your strength","You keep going, even on the hard days."],
+  ["Just you","No one else does it quite like you."]
+];
+// ============================
+const $=id=>document.getElementById(id), calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('[data-name]').forEach(e=>e.textContent=HER_NAME);
+$('from').textContent=YOUR_NAME;
+
+CARDS.forEach(([t,m])=>{const b=document.createElement('button');b.className='card';
+  b.innerHTML=`<span class="inner"><span class="face"><b>${t}</b><span>♡</span></span><span class="face back">${m}</span></span>`;
+  b.onclick=()=>b.classList.toggle('flip');$('cards').append(b)});
+
+$('env').onclick=()=>{const env=$('env');if(env.classList.contains('open'))return;env.classList.add('open');
+  setTimeout(()=>{const p=$('paper');p.style.display='block';let i=0;
+    if(calm){p.textContent=LETTER;return}
+    (function type(){p.textContent=LETTER.slice(0,++i);if(i<LETTER.length)setTimeout(type,32)})();
+    p.scrollIntoView({block:'center'})},700)};
+
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.2});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+
+const sky=$('sky'),fx=$('fx'),s=sky.getContext('2d'),f=fx.getContext('2d');let W,H,stars=[],parts=[],shoot=null;
+function size(){W=sky.width=fx.width=innerWidth;H=sky.height=fx.height=innerHeight;
+  stars=Array.from({length:Math.min(220,W*H/5000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.3,p:Math.random()*6}))}
+addEventListener('resize',size);size();
+
+function burst(x,y,n,heart){if(calm)return;const col=['#ff7eb3','#ffd98e','#c9a7ff','#fff4ea'];
+  for(let i=0;i<n;i++){const a=Math.random()*6.28,v=Math.random()*(heart?3:7)+1;
+    parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(heart?2:0),life:1,heart,c:col[i%4],r:Math.random()*10+10})}}
+addEventListener('pointerdown',e=>{if(!e.target.closest('button'))burst(e.clientX,e.clientY,9,true)});
+
+const wishes=["May every good thing you're hoping for find its way to you.","May your days be soft and your dreams be loud.","May you always know how special you are."];let w=0;
+$('wish').onclick=()=>{$('wishText').textContent=wishes[w++%wishes.length];
+  for(let i=0;i<5;i++)setTimeout(()=>burst(W*(.15+Math.random()*.7),H*(.15+Math.random()*.4),70,false),i*350)};
+
+function draw(t){s.clearRect(0,0,W,H);f.clearRect(0,0,W,H);
+  s.fillStyle='#fff';for(const st of stars){s.globalAlpha=calm?.7:.5+.5*Math.sin(t/700+st.p);s.beginPath();s.arc(st.x,st.y,st.r,0,6.29);s.fill()}
+  if(!calm&&!shoot&&Math.random()<.006)shoot={x:Math.random()*W,y:Math.random()*H*.4,l:1};
+  if(shoot){s.globalAlpha=shoot.l;s.strokeStyle='#ffd98e';s.lineWidth=2;s.beginPath();s.moveTo(shoot.x,shoot.y);s.lineTo(shoot.x-80,shoot.y-35);s.stroke();shoot.x+=10;shoot.y+=4.4;if((shoot.l-=.02)<=0)shoot=null}
+  parts=parts.filter(p=>p.life>0);
+  for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.98;p.life-=.014;f.globalAlpha=Math.max(p.life,0);f.fillStyle=p.c;
+    if(p.heart){f.font=p.r*1.8+'px serif';f.fillText('♥',p.x,p.y)}else{f.beginPath();f.arc(p.x,p.y,2.4,0,6.29);f.fill()}}
+  requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>
