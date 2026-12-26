@@ -123,6 +123,30 @@ h1{font-size:clamp(3.8rem,17vw,9rem);line-height:1.1;background:linear-gradient(
 </section>
 
 <style>
+#sky2{position:relative;width:min(340px,90vw);aspect-ratio:1}
+#sky2 svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#sky2 polyline,#sky2 polygon{fill:none;stroke:var(--gold);stroke-width:.8;filter:drop-shadow(0 0 3px var(--gold))}
+#sky2 polygon{fill:#ff7eb355;animation:beat 1.4s ease-in-out infinite;transform-origin:center}
+@keyframes beat{50%{transform:scale(1.05)}}
+#sky2 .star{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border-radius:50%;background:#ffffff1f;color:var(--cream);box-shadow:none}
+#sky2 .star.next{background:var(--gold);color:var(--night);box-shadow:0 0 22px var(--gold)}
+#sky2 .star.done{background:var(--rose);color:var(--night)}
+#ask{margin-top:2rem;max-width:32ch}
+#ask .choices{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1.2rem}
+#answer a{color:var(--gold)}
+</style>
+<section>
+  <h2>One last surprise</h2>
+  <p style="margin-bottom:2rem">Tap the glowing stars, one by one.</p>
+  <div id="sky2"><svg viewBox="0 0 100 100" aria-hidden="true"><polyline id="trace"></polyline></svg></div>
+  <div id="ask" hidden>
+    <p>You found my heart in the stars.<br>I like you, and I'd love to know you better. Coffee with me sometime?</p>
+    <div class="choices"><button id="yes">Yes, I'd like that</button><button id="later">Not right now</button></div>
+    <p id="answer" aria-live="polite" style="margin-top:1.2rem"></p>
+  </div>
+</section>
+
+<style>
 #wishText{min-height:4em;max-width:30ch;margin-top:2rem;font-size:1.5rem;font-style:italic}
 </style>
 <section>
@@ -196,6 +220,22 @@ function draw(t){s.clearRect(0,0,W,H);f.clearRect(0,0,W,H);
     if(p.heart){f.font=p.r*1.8+'px serif';f.fillText('♥',p.x,p.y)}else{f.beginPath();f.arc(p.x,p.y,2.4,0,6.29);f.fill()}}
   requestAnimationFrame(draw)}
 requestAnimationFrame(draw);
+// Heart constellation
+const PTS=[[50,30],[72,12],[94,32],[82,62],[50,90],[18,62],[6,32],[28,12]];let step=0;
+const starBtns=PTS.map(([x,y],i)=>{const b=document.createElement('button');b.className='star'+(i?'':' next');b.textContent=i+1;
+  b.style.left=x+'%';b.style.top=y+'%';b.setAttribute('aria-label','Star '+(i+1));
+  b.onclick=()=>{if(i!==step)return;b.className='star done';step++;
+    $('trace').setAttribute('points',PTS.slice(0,step).join(' '));
+    if(step<PTS.length){starBtns[step].className='star next';return}
+    const h=document.createElementNS('http://www.w3.org/2000/svg','polygon');h.setAttribute('points',PTS.join(' '));
+    $('trace').replaceWith(h);$('ask').hidden=false;
+    const r=$('sky2').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,60,true)};
+  $('sky2').append(b);return b});
+const reply=(msg,text)=>{$('answer').innerHTML=msg+` <a target="_blank" rel="noopener" href="https://wa.me/918709278886?text=${encodeURIComponent(text)}">Tell ${YOUR_NAME} on WhatsApp</a>`};
+$('yes').onclick=()=>{reply("You just made my day.","Yes, I'd like that coffee ☕");burst(W/2,H/2,80,true)};
+$('later').onclick=()=>reply("That's completely okay. I hope this still made you smile.","Your page made me smile. Not right now, though.");
+</script>
+
   <footer class="footer">
   <p class="footer-love">A little universe, made with love ♥</p>
 
@@ -210,7 +250,7 @@ requestAnimationFrame(draw);
       Snapchat
     </a>
 
-    <a href="https://wa.me/8709278886"
+    <a href="https://wa.me/918709278886"
        target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
       WhatsApp
     </a>
@@ -220,6 +260,6 @@ requestAnimationFrame(draw);
     © 2026 Made with ♡ by Rohit for Madhuri
   </p>
 </footer>
-</script>
+
 </body>
 </html>
