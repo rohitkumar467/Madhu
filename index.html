@@ -42,6 +42,56 @@ h1{font-size:clamp(3.8rem,17vw,9rem);line-height:1.1;background:linear-gradient(
 </section>
 
 <style>
+  .footer {
+  position: relative;
+  z-index: 2;
+  padding: 2.5rem 1rem;
+  text-align: center;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    #140b2e 40%,
+    #0c061b
+  );
+  border-top: 1px solid #ffffff22;
+}
+
+.footer-love {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2rem;
+  color: var(--gold);
+  margin-bottom: 1.2rem;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 1.5rem;
+}
+
+.social-links a {
+  color: var(--cream);
+  text-decoration: none;
+  padding: 8px 20px;
+  border: 1px solid #ff7eb388;
+  border-radius: 30px;
+  transition: .3s ease;
+  font-size: 1.1rem;
+}
+
+.social-links a:hover {
+  background: linear-gradient(120deg, var(--gold), var(--rose));
+  color: var(--night);
+  box-shadow: 0 0 20px #ff7eb388;
+  transform: translateY(-4px);
+}
+
+.copyright {
+  font-size: .9rem;
+  color: #ffffff88;
+}
 .env{position:relative;width:min(340px,88vw);height:220px;margin-top:40px;cursor:pointer;background:#e8608f;border:0;border-radius:10px;box-shadow:0 20px 50px #0008;padding:0}
 .env:hover{transform:translateY(-4px)}
 .flap{position:absolute;inset:0 0 auto;height:125px;background:#ff8fbc;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:.7s;z-index:2}
@@ -146,6 +196,30 @@ function draw(t){s.clearRect(0,0,W,H);f.clearRect(0,0,W,H);
     if(p.heart){f.font=p.r*1.8+'px serif';f.fillText('♥',p.x,p.y)}else{f.beginPath();f.arc(p.x,p.y,2.4,0,6.29);f.fill()}}
   requestAnimationFrame(draw)}
 requestAnimationFrame(draw);
+  <footer class="footer">
+  <p class="footer-love">A little universe, made with love ♥</p>
+
+  <div class="social-links">
+    <a href="https://instagram.com/zentraglow"
+       target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      Instagram
+    </a>
+
+    <a href="https://www.snapchat.com/add/imrohit8769"
+       target="_blank" rel="noopener noreferrer" aria-label="Snapchat">
+      Snapchat
+    </a>
+
+    <a href="https://wa.me/8709278886"
+       target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+      WhatsApp
+    </a>
+  </div>
+
+  <p class="copyright">
+    © 2026 Made with ♡ by Rohit for Madhuri
+  </p>
+</footer>
 </script>
 </body>
 </html>
