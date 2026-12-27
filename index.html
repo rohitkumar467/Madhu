@@ -231,7 +231,7 @@ const starBtns=PTS.map(([x,y],i)=>{const b=document.createElement('button');b.cl
     $('trace').replaceWith(h);$('ask').hidden=false;
     const r=$('sky2').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,60,true)};
   $('sky2').append(b);return b});
-const reply=(msg,text)=>{$('answer').innerHTML=msg+` <a target="_blank" rel="noopener" href="https://wa.me/918709278886?text=${encodeURIComponent(text)}">Tell ${YOUR_NAME} on WhatsApp</a>`};
+const reply=(msg,text)=>{$('answer').innerHTML=msg+` <a target="_blank" rel="noopener" href="https://wa.me/918709278886?text=${encodeURIComponent(text)}">CLICK HERE</a>`};
 $('yes').onclick=()=>{reply("You just made my day.","Yes, I'd like that coffee ☕");burst(W/2,H/2,80,true)};
 $('later').onclick=()=>reply("That's completely okay. I hope this still made you smile.","Your page made me smile. Not right now, though.");
 </script>
